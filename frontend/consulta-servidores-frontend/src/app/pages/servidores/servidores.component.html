@@ -1,0 +1,48 @@
+<h2>Consulta de Servidores</h2>
+
+<form (ngSubmit)="cadastrar()">
+  <input
+    type="text"
+    placeholder="Nome"
+    [(ngModel)]="novoServidor.nome"
+    name="nome"
+    required
+  />
+
+  <input
+    type="text"
+    placeholder="Cargo"
+    [(ngModel)]="novoServidor.cargo"
+    name="cargo"
+    required
+  />
+
+  <button type="submit">Cadastrar</button>
+</form>
+
+<hr />
+
+<ul>
+  <li *ngFor="let s of servidores">
+
+    <!-- MODO VISUAL -->
+    <div *ngIf="!servidorEditando || servidorEditando.id !== s.id">
+      {{ s.nome }} — {{ s.cargo }}
+      <button (click)="editar(s)">Editar</button>
+      <button (click)="remover(s.id)">Remover</button>
+    </div>
+
+    <!-- MODO EDIÇÃO -->
+    <div *ngIf="servidorEditando && servidorEditando.id === s.id">
+      <input [(ngModel)]="servidorEditando.nome" name="editNome" />
+      <input [(ngModel)]="servidorEditando.cargo" name="editCargo" />
+      <button type="button" (click)="salvarEdicao()">Salvar</button>
+      <button type="button" (click)="cancelarEdicao()">Cancelar</button>
+    </div>
+
+  </li>
+</ul>
+
+<p *ngIf="servidores.length === 0">
+  Nenhum servidor encontrado
+</p>

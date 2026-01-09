@@ -1,0 +1,20 @@
+type Servidor {
+  id: ID
+  nome: String
+  cargo: String
+}
+
+input ServidorInput {
+  nome: String
+  cargo: String
+}
+
+type Query {
+  servidores: [Servidor]
+}
+
+type Mutation {
+  cadastrarServidor(input: ServidorInput): Servidor
+  removerServidor(id: ID!): Boolean
+    atualizarServidor(id: ID!, input: ServidorInput): Servidor
+}
